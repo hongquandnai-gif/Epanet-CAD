@@ -1,0 +1,5 @@
+{
+  "name": "EpanetCAD — AutoCAD Hydraulic Plugin & Studio",
+  "description": "Plugin AutoCAD tích hợp trực tiếp lõi thủy lực OWA-EPANET 2.3 với giao diện CAD hiện đại, mô phỏng áp lực/lưu lượng/chất lượng nước theo thời gian và xuất gói cài đặt AutoCAD .NET.",
+  "requestFramePermissions": []
+}

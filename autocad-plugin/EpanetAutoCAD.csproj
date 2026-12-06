@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Multi-target: net8.0-windows for AutoCAD 2025+, net48 for AutoCAD 2021-2024 -->
+    <TargetFrameworks>net8.0-windows;net48</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>EpanetAutoCAD</AssemblyName>
+    <RootNamespace>EpanetAutoCAD</RootNamespace>
+    <Version>2.3.6</Version>
+    <Description>Modern AutoCAD .NET Plugin powered by OWA-EPANET 2.3 Hydraulic &amp; Water Quality Engine</Description>
+    <!-- Override via: dotnet build -p:ACAD_DIR="C:\Program Files\Autodesk\AutoCAD 2025" -->
+    <ACAD_DIR Condition="'$(ACAD_DIR)' == '' and '$(TargetFramework)' == 'net8.0-windows'">C:\Program Files\Autodesk\AutoCAD 2025</ACAD_DIR>
+    <ACAD_DIR Condition="'$(ACAD_DIR)' == '' and '$(TargetFramework)' == 'net48'">C:\Program Files\Autodesk\AutoCAD 2024</ACAD_DIR>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="AcCoreMgd">
+      <HintPath>$(ACAD_DIR)\AcCoreMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcDbMgd">
+      <HintPath>$(ACAD_DIR)\AcDbMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcMgd">
+      <HintPath>$(ACAD_DIR)\AcMgd.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AdWindows">
+      <HintPath>$(ACAD_DIR)\AdWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="AcWindows" Condition="Exists('$(ACAD_DIR)\AcWindows.dll')">
+      <HintPath>$(ACAD_DIR)\AcWindows.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Deploy native OWA-EPANET 2.3 DLL next to plugin assembly -->
+  <ItemGroup>
+    <None Include="..\build\bin\Release\epanet2.dll" Condition="Exists('..\build\bin\Release\epanet2.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>epanet2.dll</Link>
+    </None>
+    <None Include="epanet2.dll" Condition="Exists('epanet2.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
